@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https://audionsys.de; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Marktplan-Editor</title>
 <style>
@@ -985,5 +985,9 @@
 })();
 </script>
 
+<script>
+// Anonyme Nutzungsstatistik (nur Zählimpuls „geöffnet“, keine Cookies/IP) – zählt nur auf *.audionsys.de
+(function () { try { if (/(^|\.)audionsys\.de$/.test(location.hostname)) fetch("https://audionsys.de/stats/hit.php?a=shopili-editor&e=open", { mode: "cors", credentials: "omit", keepalive: true }).catch(function () {}); } catch (e) {} })();
+</script>
 </body>
 </html>
